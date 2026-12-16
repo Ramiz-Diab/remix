@@ -1,130 +1,38 @@
-/* Checkout Page Styles */
+.checkout h2 { font-size: 1.4rem; }
+.checkout-fields { display: grid; gap: 1.5rem; }
+.checkout-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; align-items: start; }
 
-.checkout-page {
-  text-align: left;
-  background:
-    radial-gradient(circle at 8% 12%, rgba(168, 85, 247, 0.16) 0%, transparent 33%),
-    radial-gradient(circle at 92% 10%, rgba(255, 202, 40, 0.16) 0%, transparent 29%),
-    linear-gradient(180deg, #0f1424 0%, #181228 100%);
-  border-radius: 18px;
-  padding: 1.2rem;
-}
+/* Latin input in an Arabic form still lines up with its label. */
+[dir='rtl'] input[dir='ltr'] { text-align: right; }
 
-.checkout-container {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-  margin-top: 2rem;
-}
+.methods { margin: 0; padding: 0; border: 0; }
+.methods legend { padding: 0; margin-bottom: 0.45rem; }
+.methods > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 
-.checkout-form {
-  background: linear-gradient(135deg, #1d1c2f 0%, #111827 100%);
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  border: 1px solid #393657;
-}
-
-.checkout-form h2 {
-  margin-top: 0;
-  color: #ffca28;
-  font-weight: 600;
-}
-
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
+.methods label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 60px;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--field-line);
+  border-radius: 14px;
   font-weight: 500;
-  color: #cbc9d1;
+  cursor: pointer;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 0.8rem;
-  border: 1px solid #3e3c59;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-family: inherit;
-  direction: ltr;
-  text-align: left;
-  background-color: #26253a;
-  color: #f5f5f7;
+.methods label:hover { border-color: var(--ink); }
+.methods label:has(:checked) { border-color: var(--ink); background: var(--yellow-soft); box-shadow: inset 0 0 0 1px var(--ink); }
+.methods label:has(:focus-visible) { outline: 3px solid #3550c4; outline-offset: 3px; }
+.methods input { width: 20px; min-height: 0; height: 20px; margin: 0; padding: 0; flex: none; accent-color: var(--ink); }
+.methods input:focus-visible { outline: none; }
+
+.summary h2 { margin-bottom: 1rem; }
+.summary-items, .summary-sums { display: grid; gap: 0.55rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #d7d7dd; }
+.summary-items li, .summary-sums li { display: flex; justify-content: space-between; gap: 1rem; }
+.summary-sums li { color: var(--text-soft); }
+.checkout .summary .btn { margin-top: 1.25rem; }
+
+@media (max-width: 640px) {
+  .checkout-pair, .methods > div { grid-template-columns: 1fr; }
 }
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #a855f7;
-  box-shadow: 0 0 8px rgba(168, 85, 247, 0.3);
-}
-
-.order-summary {
-  background: #202036;
-  padding: 1.5rem;
-  border-radius: 6px;
-  margin: 2rem 0;
-  border-left: 4px solid #ffca28;
-  border: 1px solid #393657;
-  border-left: 4px solid #a855f7;
-}
-
-.order-summary h3 {
-  margin-top: 0;
-  color: #ffca28;
-  font-weight: 600;
-}
-
-.order-summary p {
-  margin: 0.5rem 0;
-  color: #cbc9d1;
-}
-
-.order-summary p.total {
-  font-size: 1.3rem;
-  color: #ffca28;
-  font-weight: bold;
-  border-top: 2px solid #3e3c59;
-  padding-top: 1rem;
-  margin-top: 1rem;
-}
-
-.checkout-page .btn-primary {
-  background: linear-gradient(90deg, #ffca28 0%, #a855f7 100%);
-  color: #111;
-}
-
-.checkout-page .btn-primary:hover {
-  background: linear-gradient(90deg, #ffb300 0%, #9333ea 100%);
-  box-shadow: 0 8px 18px rgba(168, 85, 247, 0.35);
-}
-
-html[dir='rtl'] .checkout-page {
-  direction: rtl;
-  text-align: right;
-}
-
-html[dir='rtl'] .form-group input,
-html[dir='rtl'] .form-group select,
-html[dir='rtl'] .form-group textarea {
-  direction: rtl;
-  text-align: right;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .checkout-container {
-    grid-template-columns: 1fr;
-  }
-
-  .checkout-form {
-    grid-column: 1;
-  }
-}
-

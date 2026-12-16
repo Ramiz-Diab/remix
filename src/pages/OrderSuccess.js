@@ -1,30 +1,31 @@
-import React from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Icon from '../components/Icon/Icon';
+import { useLanguage } from '../contexts/LanguageContext';
 import './OrderSuccess.css';
 
 function OrderSuccess() {
-  const orderNumber = Math.floor(Math.random() * 100000);
+  const { t } = useLanguage();
+  const [orderNumber] = useState(() => Math.floor(Math.random() * 100000));
 
   return (
-    <div className="page order-success-page">
-      <div className="success-container">
-        <div className="success-icon">✅</div>
-        
-        <h1>Thank You! 🎉</h1>
-        
-        <p className="success-message">
-          Your order has been received successfully!
-        </p>
-
-        <div className="order-info">
-          <p><strong>Order Number:</strong> #{orderNumber}</p>
-          <p><strong>Status:</strong> Processing</p>
-          <p><strong>Remixes will be sent</strong> to your email shortly</p>
-        </div>
-
-        <Link to="/" className="btn btn-primary btn-large">
-          🏠 Back to Home
-        </Link>
+    <div className="wrap page">
+      <div className="receipt">
+        <span className="receipt-mark"><Icon name="check" size={34} /></span>
+        <h1>{t.success.title}</h1>
+        <p className="receipt-message">{t.success.message}</p>
+        <dl>
+          <div>
+            <dt>{t.success.number}</dt>
+            <dd className="num"><bdi>#{orderNumber}</bdi></dd>
+          </div>
+          <div>
+            <dt>{t.success.status}</dt>
+            <dd>{t.success.processing}</dd>
+          </div>
+        </dl>
+        <p>{t.success.delivery}</p>
+        <Link to="/" className="btn btn-primary btn-wide">{t.success.back}</Link>
       </div>
     </div>
   );

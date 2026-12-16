@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import './App.css';
-import './components/Navigation/Navigation.css';
-import './styles/Global.css';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { CartProvider } from './contexts/CartContext';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { PlayerProvider, usePlayer } from './contexts/PlayerContext';
+import { RemixesProvider } from './contexts/RemixesContext';
 
 // Components
 import Navigation from './components/Navigation/Navigation';
+import Footer from './components/Footer/Footer';
+import Player from './components/Player/Player';
 
 // Pages
 import Home from './pages/Home';
@@ -17,42 +19,57 @@ import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
+import NotFound from './pages/NotFound';
 
-function App() {
-  const [language, setLanguage] = useState(() => localStorage.getItem('site-language') || 'en');
-
+function ScrollToTop() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    const isArabic = language === 'ar';
-    document.documentElement.lang = isArabic ? 'ar' : 'en';
-    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
-    localStorage.setItem('site-language', language);
-  }, [language]);
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function Layout() {
+  const { t } = useLanguage();
+  const { current } = usePlayer();
 
   return (
-    <CartProvider>
-      <Router>
-        <div className="App">
-          <Navigation language={language} setLanguage={setLanguage} />
-          <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:id" element={<ProductDetails />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/order-success" element={<OrderSuccess />} />
-            <Route path="/about" element={<AboutUs />} />
-            <Route path="/contact" element={<ContactUs />} />
-          </Routes>
-        </main>
-        <footer className="app-footer">
-          {language === 'ar'
-            ? 'جميع الحقوق محفوظة - Arabic Remix'
-            : 'All Rights Reserved - Arabic Remix'}
-        </footer>
-      </div>
-    </Router>
-    </CartProvider>
+    <div className={`app ${current ? 'has-player' : ''}`}>
+      <a href="#main" className="skip-link">{t.nav.skip}</a>
+      <ScrollToTop />
+      <Navigation />
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-success" element={<OrderSuccess />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <Player />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <RemixesProvider>
+        <CartProvider>
+          <PlayerProvider>
+            <Router>
+              <Layout />
+            </Router>
+          </PlayerProvider>
+        </CartProvider>
+      </RemixesProvider>
+    </LanguageProvider>
   );
 }
 

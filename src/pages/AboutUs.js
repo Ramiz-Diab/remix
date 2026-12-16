@@ -1,39 +1,32 @@
-import React from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
 import './AboutUs.css';
 
 function AboutUs() {
+  const { t } = useLanguage();
   return (
-    <div className="page about-us-page">
-      <h1>📖 About Us</h1>
+    <div className="page">
+      <section className="wrap about-lead">
+        <h1>{t.about.title}</h1>
+        <div>
+          <h2>{t.about.heading}</h2>
+          <p className="about-statement">{t.about.lead}</p>
+          <p>{t.about.mission}</p>
+        </div>
+      </section>
 
-      <div className="about-content">
-        <section>
-          <h2>🎵 About Arabic Remix</h2>
-          <p>
-            We specialize in producing and selling authentic Arabic remixes in very high quality.
-          </p>
-          <p>
-            Our mission is to provide the best remixes for artists, professionals, and enthusiasts who seek exceptional quality.
-          </p>
-        </section>
-
-        <section>
-          <h2>🎯 Our Goals</h2>
+      <section className="wrap">
+        <div className="about-goals">
+          <h2>{t.about.goals}</h2>
           <ul>
-            <li>Provide professionally-produced remixes</li>
-            <li>Support Arab artists</li>
-            <li>Offer fair pricing</li>
-            <li>Deliver excellent customer service</li>
+            {t.about.goalList.map((goal) => <li key={goal}>{goal}</li>)}
           </ul>
-        </section>
+        </div>
+      </section>
 
-        <section>
-          <h2>👥 Our Team</h2>
-          <p>
-            A team of professional music producers with years of experience in music production and remixing.
-          </p>
-        </section>
-      </div>
+      <section className="wrap about-team">
+        <h2>{t.about.team}</h2>
+        <p>{t.about.teamText}</p>
+      </section>
     </div>
   );
 }

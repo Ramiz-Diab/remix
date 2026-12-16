@@ -1,121 +1,49 @@
-/* Product Details Page Styles */
+.product-back { margin-bottom: 1.25rem; }
+.product-back-arrow { transform: scaleX(-1); }
+[dir='rtl'] .product-back-arrow { transform: none; }
 
-.product-details-page {
-  text-align: left;
-  background:
-    radial-gradient(circle at 8% 12%, rgba(168, 85, 247, 0.16) 0%, transparent 33%),
-    radial-gradient(circle at 92% 10%, rgba(255, 202, 40, 0.16) 0%, transparent 29%),
-    linear-gradient(180deg, #0f1424 0%, #181228 100%);
-  border-radius: 18px;
-  padding: 1.2rem;
-}
-
-.product-container {
+.product {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  margin-top: 2rem;
-  background: linear-gradient(135deg, #1d1c2f 0%, #111827 100%);
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  border: 1px solid #393657;
-}
-
-.product-image {
-  display: flex;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #ffca28 0%, #a855f7 100%);
-  border-radius: 8px;
-  min-height: 400px;
+  gap: clamp(2rem, 6vw, 5.5rem);
 }
 
-.placeholder-image {
-  color: #121212;
-  font-size: 3rem;
-  text-align: center;
-  font-weight: bold;
+/* The record peeks out of its sleeve and slides further while it plays. */
+.product-art { position: relative; padding-inline-end: 22%; }
+.product-art .cover { position: relative; border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(20, 20, 22, 0.45); }
+
+.product-art .vinyl {
+  position: absolute;
+  top: 3%;
+  inset-inline-start: 4%;
+  width: auto;
+  height: 94%;
+  transform: translateX(16%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.product-info h1 {
-  margin-top: 0;
-  color: #ffca28;
-  font-weight: 600;
+.product-art.is-out .vinyl { transform: translateX(31%); }
+[dir='rtl'] .product-art .vinyl { transform: translateX(-16%); }
+[dir='rtl'] .product-art.is-out .vinyl { transform: translateX(-31%); }
+
+.product-art-skeleton { aspect-ratio: 1.2; }
+
+.product-info h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+.product-artist { margin-top: 0.75rem; font-size: 1.2rem; color: var(--text-soft); }
+.product-description { margin-top: 1rem; max-width: 34rem; }
+
+.product-facts { display: flex; gap: 2.75rem; margin-block: 1.75rem; }
+.product-facts dt { color: var(--text-soft); }
+.product-facts dd { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; line-height: 1.4; }
+
+.product-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
+
+@media (max-width: 820px) {
+  .product { grid-template-columns: minmax(0, 1fr); }
 }
 
-.product-info .artist {
-  color: #b9b7c8;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
+@media (max-width: 480px) {
+  .product-info .play-button--pill { width: 100%; }
+  .product-actions .btn { flex: 1; padding-inline: 1rem; }
 }
-
-.product-info .description {
-  color: #cbc9d1;
-  font-size: 1.05rem;
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-}
-
-.product-details {
-  background: #202036;
-  padding: 1rem;
-  border-radius: 6px;
-  margin-bottom: 1.5rem;
-  border: 1px solid #393657;
-}
-
-.product-details p {
-  margin: 0.5rem 0;
-  color: #cbc9d1;
-}
-
-.action-buttons {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.action-buttons .btn {
-  flex: 1;
-  min-width: 150px;
-  margin: 0;
-}
-
-.product-details-page .btn-primary,
-.product-details-page .btn-success {
-  background: linear-gradient(90deg, #ffca28 0%, #a855f7 100%);
-  color: #111;
-}
-
-.product-details-page .btn-primary:hover,
-.product-details-page .btn-success:hover {
-  background: linear-gradient(90deg, #ffb300 0%, #9333ea 100%);
-  box-shadow: 0 8px 18px rgba(168, 85, 247, 0.35);
-}
-
-html[dir='rtl'] .product-details-page {
-  direction: rtl;
-  text-align: right;
-}
-
-html[dir='rtl'] .product-details {
-  border-right: 4px solid #a855f7;
-  border-left: 1px solid #393657;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .product-container {
-    grid-template-columns: 1fr;
-  }
-
-  .action-buttons {
-    flex-direction: column;
-  }
-
-  .action-buttons .btn {
-    width: 100%;
-  }
-}
-
