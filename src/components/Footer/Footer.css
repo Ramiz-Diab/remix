@@ -1,0 +1,29 @@
+.site-footer {
+  background: var(--ink);
+  color: #fff;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+}
+
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-footer a:hover { color: var(--yellow); }
+.site-footer p { color: #c4c4cb; }
+.site-footer :focus-visible { outline-color: var(--yellow); }
+
+.has-player .site-footer { padding-bottom: 104px; }

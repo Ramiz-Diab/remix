@@ -1,0 +1,71 @@
+.player {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0 clamp(0.5rem, 2vw, 1.25rem) max(0.75rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.player-row {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 0.75rem;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 14px 34px -10px rgba(20, 20, 22, 0.5);
+  animation: player-in 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes player-in { from { transform: translateY(110%); } }
+
+.player :focus-visible { outline-color: var(--yellow); }
+
+.player-track {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 0 1 17rem;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.player-track .cover { width: 56px; flex: none; }
+.player-track > span { min-width: 0; line-height: 1.35; }
+.player-track strong,
+.player-track small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.player-track strong { font-weight: 600; }
+.player-track small { font-size: 0.95rem; color: #c4c4cb; }
+.player-track em { display: block; font-size: 0.9rem; font-style: normal; line-height: 1.25; color: var(--yellow); }
+
+.player .play-button { background: #fff; }
+.player .play-button:hover,
+.player .play-button.is-active { background: var(--yellow); }
+
+.player-seek { flex: 1; }
+
+.player-price { font-weight: 600; font-size: 1.1rem; }
+.player-add, .player-add:hover { background: #fff; color: var(--ink); }
+.player-close { background: transparent; color: #fff; }
+.player-close:hover { background: #333338; }
+
+@media (max-width: 760px) {
+  .player-row { gap: 0.5rem; padding: 0.6rem 0.6rem 1.5rem; }
+  .player-track { flex: 1; }
+  .player-track .cover { width: 48px; }
+  .player-price, .player-add, .player-seek span { display: none; }
+  .player-seek { position: absolute; inset-inline: 0.85rem; bottom: 0; }
+  .player-seek input { height: 26px; }
+  .player-seek input::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -4px; }
+}

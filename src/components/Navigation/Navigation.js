@@ -1,77 +1,80 @@
-import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
-import { CartContext } from '../../contexts/CartContext.js';
+import { useContext, useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { CartContext } from '../../contexts/CartContext';
+import { useLanguage } from '../../contexts/LanguageContext';
+import Icon from '../Icon/Icon';
 import './Navigation.css';
 
-function Navigation({ language, setLanguage }) {
+function Navigation() {
+  const { language, setLanguage, t } = useLanguage();
   const { cartItems } = useContext(CartContext);
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
   const totalQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const isRTL = language === 'ar';
 
-  const labels = isRTL
-    ? {
-        brand: 'Arabic Remix',
-        home: 'الرئيسية',
-        shop: 'المتجر',
-        about: 'من نحن',
-        contact: 'تواصل معنا',
-        cart: 'السلة',
-        toggle: 'EN'
-      }
-    : {
-        brand: 'Arabic Remix',
-        home: 'Home',
-        shop: 'Shop',
-        about: 'About Us',
-        contact: 'Contact Us',
-        cart: 'Cart',
-        toggle: 'AR'
-      };
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => event.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const links = [
+    ['/', t.nav.home],
+    ['/shop', t.nav.shop],
+    ['/about', t.nav.about],
+    ['/contact', t.nav.contact],
+  ];
 
   return (
-    <nav className="navbar">
-      <div className="nav-container">
-        <Link to="/" className="nav-logo">
-          {labels.brand}
+    <header className="site-header">
+      <div className="wrap site-header-row">
+        <Link to="/" className="brand" dir="ltr">
+          <span className="brand-mark" aria-hidden="true" />
+          {t.brand}
         </Link>
-        <ul className="nav-menu">
-          <li className="nav-item">
-            <Link to="/" className="nav-link">
-              {labels.home}
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/shop" className="nav-link">
-              {labels.shop}
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/about" className="nav-link">
-              {labels.about}
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/contact" className="nav-link">
-              {labels.contact}
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/cart" className="nav-link cart-link">
-              {labels.cart} {totalQuantity > 0 ? `(${totalQuantity})` : ''}
-            </Link>
-          </li>
-          <li className="nav-item">
-            <button
-              type="button"
-              className="lang-toggle"
-              onClick={() => setLanguage(isRTL ? 'en' : 'ar')}
-            >
-              {labels.toggle}
-            </button>
-          </li>
-        </ul>
+
+        <nav id="site-nav" className={open ? 'is-open' : ''} aria-label={t.nav.main}>
+          <ul>
+            {links.map(([to, label]) => (
+              <li key={to}>
+                <NavLink to={to} end={to === '/'} onClick={() => setOpen(false)}>
+                  {label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="site-header-actions">
+          <button
+            type="button"
+            className="btn btn-small btn-plain lang-toggle"
+            lang={language === 'ar' ? 'en' : 'ar'}
+            onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}
+          >
+            {t.nav.switchLanguage}
+          </button>
+          <Link to="/cart" className="btn btn-small btn-primary cart-link">
+            <Icon name="bag" />
+            <span className="cart-word">{t.nav.cart}</span>
+            {totalQuantity > 0 && <span className="cart-count num">{totalQuantity}</span>}
+          </Link>
+          <button
+            type="button"
+            className="btn btn-icon menu-toggle"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name={open ? 'close' : 'menu'} size={22} />
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }
 
