@@ -56,7 +56,7 @@
   }
   .track-row + .track-row { margin-top: 0.25rem; }
   .track-number { display: none; }
-  .track-main { grid-area: 1 / 1 / 2 / -1; gap: 0.9rem; padding-inline-end: 60px; }
+  .track-main { grid-area: 1 / 1 / 2 / -1; gap: 0.9rem; margin-inline-end: 60px; }
   .track-row .play-button { grid-area: 1 / 2; justify-self: end; align-self: center; }
   .track-description { grid-column: 1 / -1; }
   .track-price { grid-column: 1; min-width: 0; text-align: start; padding-inline-start: calc(72px + 0.9rem); align-self: center; }

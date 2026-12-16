@@ -88,4 +88,4 @@
 }
 
 /* Arabic lines are taller, so the headline steps down to keep the deck in view. */
-:lang(ar) .home-hero-copy h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+:lang(ar) .home-hero-copy h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.5; }
