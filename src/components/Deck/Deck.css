@@ -66,6 +66,7 @@
 
 .deck-screen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
   min-width: 0;
   padding: 0.8rem 1.1rem;
@@ -143,4 +144,8 @@
   .platter { box-shadow: 0 0 0 7px #f2bb28; }
   .pad { min-height: 66px; }
   .pad--control { min-height: 56px; }
+}
+
+@media (max-width: 359px) {
+  .pad { padding-inline: 0.2rem; }
 }
