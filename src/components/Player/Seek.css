@@ -9,7 +9,7 @@
 
 input[type='range'] {
   --played: 0%;
-  --rail: #454e74;
+  --rail: #46548a;
   --fill: var(--yellow);
   appearance: none;
   width: 100%;

@@ -3,19 +3,21 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { usePlayer } from '../../contexts/PlayerContext';
 import { formatPrice } from '../../lib/tracks';
 import Icon from '../Icon/Icon';
+import Cover from '../Pattern/Pattern';
 import { AddToCartButton, PlayButton } from '../Track/Track';
 import Seek from './Seek';
 import './Player.css';
 
 export default function Player() {
   const { language, t } = useLanguage();
-  const { current, failed, volume, setVolume, close } = usePlayer();
+  const { current, isPlaying, failed, volume, setVolume, close } = usePlayer();
   if (!current) return null;
 
   return (
     <section className="player" aria-label={t.player.label}>
       <div className="player-row">
         <Link to={`/product/${current.id}`} className="player-track">
+          <Cover track={current} active={isPlaying && !failed} thumb />
           <span>
             <strong><bdi>{current.title}</bdi></strong>
             {failed

@@ -23,14 +23,13 @@ function Checkout() {
   const [saving, setSaving] = useState('idle'); // idle | saving | slow | failed
   const busy = saving === 'saving' || saving === 'slow';
 
-  // The order is saved, but no payment is taken yet.
-  const { errors, formProps } = useForm(async (values) => {
+  const { errors, formProps } = useForm(async ({ method }) => {
     if (busy) return;
     setSaving('saving');
     // Offline, Firestore keeps trying on its own. Sending again here could place the order twice.
     const timer = setTimeout(() => setSaving('slow'), SLOW_SAVE_MS);
     try {
-      const orderNumber = await saveOrder(buildOrder(values, cartItems, FEE, language));
+      const orderNumber = await saveOrder(buildOrder(method, cartItems, FEE, language));
       navigate('/order-success', { state: { orderNumber } });
       clearCart();
     } catch (error) {
@@ -61,13 +60,14 @@ function Checkout() {
       <form className="cart checkout" {...formProps}>
         <div className="checkout-fields">
           <h2>{t.checkout.info}</h2>
+          <p className="checkout-demo">{t.checkout.demo}</p>
           <Field label={t.checkout.name} name="name" autoComplete="name" maxLength={100}
             placeholder={t.checkout.namePh} error={errors.name} />
           <div className="checkout-pair">
             <Field label={t.checkout.email} name="email" type="email" autoComplete="email" dir="ltr" maxLength={200}
               placeholder="your@email.com" error={errors.email} />
             <Field label={t.checkout.phone} name="phone" type="tel" autoComplete="tel" dir="ltr" maxLength={20}
-              placeholder="+966 50 XXXX XXXX" error={errors.phone} />
+              placeholder="+966 50 000 0000" error={errors.phone} />
           </div>
 
           <fieldset className="field methods" aria-describedby={errors.method ? 'method-error' : undefined}>

@@ -10,20 +10,18 @@ export function newOrderNumber() {
   return Array.from(bytes, (byte) => ALPHABET[byte % ALPHABET.length]).join('');
 }
 
-export function buildOrder({ name, email, phone, method }, cartItems, fee, language) {
+// The customer's name, email and phone are left out on purpose: this is a demo store.
+export function buildOrder(method, cartItems, fee, language) {
   const items = cartItems.map(({ id, name: track, price, quantity }) => ({ id, name: track, price, quantity }));
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   return {
-    name: name.trim(),
-    email: email.trim(),
-    phone: phone.trim(),
     method,
     language,
     items,
     subtotal,
     fee,
     total: subtotal + fee,
-    status: 'new',
+    status: 'demo',
   };
 }
 

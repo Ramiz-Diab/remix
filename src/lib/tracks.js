@@ -6,6 +6,9 @@ export function splitName(name) {
     : { artist: '', title: name };
 }
 
+// Demo price for remixes that have none in the database.
+const DEFAULT_PRICE = 4;
+
 export function toTrack(id, data, index) {
   const name = data.name || 'Unknown';
   return {
@@ -14,8 +17,8 @@ export function toTrack(id, data, index) {
     name,
     ...splitName(name),
     description: data.description || '',
-    price: Number(data.price) || 0,
-    link: data.link || '',
+    price: Number(data.price) || DEFAULT_PRICE,
+    link: `/previews/${id}.mp3`, // a 30-second clip, never the full song
   };
 }
 

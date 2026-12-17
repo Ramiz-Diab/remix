@@ -16,7 +16,7 @@
   max-width: 1240px;
   margin-inline: auto;
   padding: 0.75rem;
-  border: 1px solid var(--yellow);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: 0 14px 40px -6px rgba(0, 0, 0, 0.75);
@@ -50,6 +50,7 @@
 .player-volume { display: flex; align-items: center; gap: 0.5rem; width: 8rem; }
 
 .player-price { font-weight: 600; font-size: 1.1rem; }
+.player-track .cover { width: 48px; height: 48px; }
 .player-close { background: transparent; }
 
 @media (max-width: 1080px) {

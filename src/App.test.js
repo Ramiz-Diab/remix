@@ -1,5 +1,5 @@
 // The order functions are tested without a database.
-jest.mock("./lib/firebase", () => ({ db: {} }));
+jest.mock('./lib/firebase', () => ({ db: {} }));
 
 import { buildOrder } from './lib/orders';
 import { formatPrice, formatTime, splitName, toTrack } from './lib/tracks';
@@ -11,7 +11,7 @@ test('splits "Artist - Title" names and keeps title-only names whole', () => {
 });
 
 test('reads a Firestore record that has missing fields', () => {
-  expect(toTrack('remix1', { name: '3 Daqat' }, 4)).toMatchObject({ id: 'remix1', index: 4, price: 0, link: '' });
+  expect(toTrack('remix1', { name: '3 Daqat' }, 4)).toMatchObject({ id: 'remix1', index: 4, price: 4, link: '/previews/remix1.mp3' });
   expect(toTrack('a', { name: 'A - B', price: '4' }, 0).price).toBe(4);
 });
 
@@ -22,12 +22,11 @@ test('formats prices and times', () => {
   expect(formatTime(NaN)).toBe('0:00');
 });
 
-test('builds an order from the form and the cart', () => {
-  const form = { name: ' Test Buyer ', email: 'buyer@example.com ', phone: '0500000000', method: 'bank-transfer' };
-  const cart = [{ id: 'a', name: 'A - B', price: 4, quantity: 2, link: 'x' }, { id: 'b', name: 'C', price: 0, quantity: 1 }];
-  expect(buildOrder(form, cart, 5, 'ar')).toEqual({
-    name: 'Test Buyer', email: 'buyer@example.com', phone: '0500000000', method: 'bank-transfer', language: 'ar',
-    items: [{ id: 'a', name: 'A - B', price: 4, quantity: 2 }, { id: 'b', name: 'C', price: 0, quantity: 1 }],
-    subtotal: 8, fee: 5, total: 13, status: 'new',
+test('builds a demo order without personal details', () => {
+  const cart = [{ id: 'a', name: 'A - B', price: 4, quantity: 2, link: 'x' }, { id: 'b', name: 'C', price: 1, quantity: 1 }];
+  expect(buildOrder('bank-transfer', cart, 5, 'ar')).toEqual({
+    method: 'bank-transfer', language: 'ar',
+    items: [{ id: 'a', name: 'A - B', price: 4, quantity: 2 }, { id: 'b', name: 'C', price: 1, quantity: 1 }],
+    subtotal: 9, fee: 5, total: 14, status: 'demo',
   });
 });

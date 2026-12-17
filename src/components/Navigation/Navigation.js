@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CartContext } from '../../contexts/CartContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Icon from '../Icon/Icon';
+import { StarMark } from '../Pattern/Pattern';
 import './Navigation.css';
 
 function Navigation() {
@@ -25,6 +26,7 @@ function Navigation() {
     ['/', t.nav.home],
     ['/shop', t.nav.shop],
     ['/about', t.nav.about],
+    ['/project', t.nav.project],
     ['/contact', t.nav.contact],
   ];
 
@@ -32,6 +34,7 @@ function Navigation() {
     <header className="site-header">
       <div className="wrap site-header-row">
         <Link to="/" className="brand" dir="ltr">
+          <StarMark />
           {t.brand}
         </Link>
 

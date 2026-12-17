@@ -1,22 +1,21 @@
 :root {
   color-scheme: dark;
-  --ink: #f4f3ee;
-  --text-soft: #b9bdce;
-  --page: #0b0f1c;
-  --surface: #141a2c;
-  --raised: #212944;
-  --raised-hover: #2d3759;
-  --line: #2b3352;
-  --field-line: #737ca0;
-  --yellow: #ffca28;
-  --yellow-hover: #ffd95e;
-  --on-yellow: #15120a;
-  --purple: #c3a5ff;
+  --ink: #f7f1e3;
+  --text-soft: #bfc8e2;
+  --page: #101a33;
+  --surface: #182444;
+  --raised: #25335f;
+  --raised-hover: #314176;
+  --line: #2b3862;
+  --field-line: #7a87b3;
+  --yellow: #ffc63d;
+  --yellow-hover: #ffd572;
+  --on-yellow: #101a33;
+  --teal: #5fd0bd;
   --danger: #ff9d92;
-  --focus: #c3a5ff;
-  --radius: 6px;
-  --font-display: 'Rajdhani', 'Alexandria Variable', 'Segoe UI', Tahoma, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --focus: #9ad7ff;
+  --radius: 14px;
+  --font: 'Alexandria Variable', 'Segoe UI', Tahoma, sans-serif;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --section: clamp(3.5rem, 7vw, 5.5rem);
   --header-height: 72px;
@@ -37,9 +36,9 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -51,26 +50,22 @@ h1, h2, h3, p, ul, ol, dl, dd, figure {
 ul, ol { list-style: none; }
 
 h1, h2, h3 {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); color: var(--yellow); }
-h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); }
+h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
 
 /* Arabic letters join, so they need taller lines and no tightened tracking. */
 :lang(ar) :is(h1, h2, h3) {
   letter-spacing: 0;
-  font-family: 'Alexandria Variable', 'Segoe UI', Tahoma, sans-serif;
-  font-size-adjust: none;
   line-height: 1.4;
 }
 
-:lang(ar) h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
-:lang(ar) h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
 
 p { text-wrap: pretty; }
 a { color: inherit; }
@@ -154,7 +149,7 @@ main:focus { outline: none; }
   min-height: 52px;
   padding: 0.65rem 1.6rem;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--raised);
   color: var(--ink);
   font-weight: 600;
@@ -208,7 +203,7 @@ main:focus { outline: none; }
 }
 
 .field textarea { resize: vertical; min-height: 9rem; }
-.field ::placeholder { color: #9aa0b8; opacity: 1; }
+.field ::placeholder { color: #9aa5c8; opacity: 1; }
 .field input:hover, .field textarea:hover { border-color: var(--ink); }
 .field [aria-invalid='true'], .field [aria-invalid='true']:hover { border-color: var(--danger); }
 .field-error { color: var(--danger); font-size: 0.975rem; font-weight: 500; }
@@ -219,7 +214,6 @@ main:focus { outline: none; }
   justify-items: start;
   gap: 0.5rem;
   padding: clamp(1.75rem, 5vw, 3.5rem);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -230,7 +224,7 @@ main:focus { outline: none; }
 
 .skeleton {
   border-radius: var(--radius);
-  background: linear-gradient(90deg, #171d31 30%, #242c48 50%, #171d31 70%) 0 0 / 300% 100%;
+  background: linear-gradient(90deg, #182444 30%, #25335f 50%, #182444 70%) 0 0 / 300% 100%;
   animation: skeleton 1.5s linear infinite;
 }
 

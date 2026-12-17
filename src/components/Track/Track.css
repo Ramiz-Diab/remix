@@ -8,10 +8,11 @@
   flex: none;
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--raised);
   color: var(--ink);
   font-weight: 600;
+  white-space: nowrap;
   transition: background-color 0.16s;
 }
 
@@ -33,4 +34,4 @@
 .add-words .is-hidden { visibility: hidden; }
 
 .add-button.is-added,
-.add-button.is-added:hover { background: var(--purple); color: var(--on-yellow); }
+.add-button.is-added:hover { background: var(--teal); color: var(--on-yellow); }

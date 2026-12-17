@@ -4,19 +4,15 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useForm } from '../lib/useForm';
 import './ContactUs.css';
 
-const EMAIL = 'arab@remix.com';
+// Both are reserved for examples, so they never reach a real person.
+const EMAIL = 'hello@example.com';
+const PHONE = '+1 202 555 0143';
+const GITHUB = 'https://github.com/Ramiz-Diab';
 
 function ContactUs() {
   const { t } = useLanguage();
-  const [opened, setOpened] = useState(false);
-
-  // No mail backend: hand the finished message to the visitor's own email app.
-  const { errors, formProps } = useForm(({ name, email, subject, message }) => {
-    const body = `${message}\n\n${name}\n${email}`;
-    window.location.href =
-      `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
-  });
+  const [sent, setSent] = useState(false);
+  const { errors, formProps } = useForm(() => setSent(true));
 
   return (
     <div className="wrap page">
@@ -37,22 +33,23 @@ function ContactUs() {
             placeholder={t.contact.messagePh} error={errors.message} />
           <button type="submit" className="btn btn-primary">{t.contact.send}</button>
           <div role="status">
-            {opened && (
-              <p className="contact-opened">{t.contact.opened} <bdi>{EMAIL}</bdi></p>
+            {sent && (
+              <p className="contact-opened">{t.contact.sent} <a href={GITHUB}>GitHub</a></p>
             )}
           </div>
         </form>
 
         <aside className="contact-info">
           <h2>{t.contact.info}</h2>
+          <p>{t.contact.details}</p>
           <dl>
             <div>
               <dt>{t.contact.emailShort}</dt>
-              <dd><a href={`mailto:${EMAIL}`}><bdi>{EMAIL}</bdi></a></dd>
+              <dd><bdi>{EMAIL}</bdi></dd>
             </div>
             <div>
               <dt>{t.contact.phone}</dt>
-              <dd className="num"><bdi dir="ltr">+966 50 XXXX XXXX</bdi></dd>
+              <dd className="num"><bdi dir="ltr">{PHONE}</bdi></dd>
             </div>
             <div>
               <dt>{t.contact.hours}</dt>

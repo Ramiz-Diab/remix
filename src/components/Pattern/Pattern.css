@@ -1,0 +1,11 @@
+.cover { display: block; width: 100%; background: var(--raised); }
+
+/* The arch of an old window. */
+.cover--arch { aspect-ratio: 1 / 0.92; border-radius: 50% 50% 10px 10px / 54% 54% 10px 10px; }
+.cover--thumb { width: 60px; height: 60px; flex: none; border-radius: 10px; }
+
+.pattern-core { transform-box: fill-box; transform-origin: center; }
+.cover.is-active .pattern-core { animation: star-turn 1.1s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes star-turn { to { transform: rotate(45deg); } }
+
+.star-mark, .pattern-strip { display: block; flex: none; }

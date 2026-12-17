@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import CatalogNotice from '../components/Notice/CatalogNotice';
+import Cover from '../components/Pattern/Pattern';
 import { AddToCartButton, PlayButton, useTrackState } from '../components/Track/Track';
-import Wave from '../components/Wave/Wave';
+import HexField from '../components/HexField/HexField';
 import { useLanguage } from '../contexts/LanguageContext';
 import { usePlayer } from '../contexts/PlayerContext';
 import { useRemixes } from '../contexts/RemixesContext';
@@ -10,15 +11,18 @@ import './Shop.css';
 
 function TrackRow({ track, number, showDescription }) {
   const { language } = useLanguage();
-  const { isCurrent } = useTrackState(track);
+  const { isCurrent, isActive } = useTrackState(track);
 
   return (
     <tr className={isCurrent ? 'is-current' : ''}>
       <td className="cell-number num">{number}</td>
       <td className="cell-name">
         <Link to={`/product/${track.id}`}>
-          <strong><bdi>{track.title}</bdi></strong>
-          {track.artist && <small><bdi>{track.artist}</bdi></small>}
+          <Cover track={track} active={isActive} thumb />
+          <span>
+            <strong><bdi>{track.title}</bdi></strong>
+            {track.artist && <small><bdi>{track.artist}</bdi></small>}
+          </span>
         </Link>
       </td>
       {showDescription && <td className="cell-description"><bdi>{track.description}</bdi></td>}
@@ -43,7 +47,7 @@ function Shop() {
           <h1>{t.shop.title}</h1>
           <p>{t.shop.subtitle}</p>
         </div>
-        <Wave track={current} bars={72} seekable />
+        <HexField track={current} radius={10} rows={7} seekable />
       </div>
 
       {status === 'loading' ? (

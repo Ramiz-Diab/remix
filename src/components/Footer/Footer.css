@@ -1,6 +1,5 @@
 .site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--page);
 }
 
 .site-footer .wrap {

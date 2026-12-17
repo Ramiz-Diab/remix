@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon/Icon';
+import Cover from '../components/Pattern/Pattern';
 import { CartContext } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { formatPrice, splitName } from '../lib/tracks';
@@ -28,6 +29,7 @@ function Cart() {
               const { title, artist } = splitName(item.name);
               return (
                 <li key={item.id}>
+                  <Cover track={item} thumb />
                   <div className="cart-item">
                     <Link to={`/product/${item.id}`}><bdi>{title}</bdi></Link>
                     {artist && <p><bdi>{artist}</bdi></p>}

@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import Icon from '../components/Icon/Icon';
+import { StarMark } from '../components/Pattern/Pattern';
 import { useLanguage } from '../contexts/LanguageContext';
 import './OrderSuccess.css';
 
@@ -13,7 +13,7 @@ function OrderSuccess() {
   return (
     <div className="wrap page">
       <div className="receipt">
-        <span className="receipt-mark"><Icon name="check" size={34} /></span>
+        <span className="receipt-mark"><StarMark size={96} /></span>
         <h1>{t.success.title}</h1>
         <p className="receipt-message">{t.success.message}</p>
         <dl>

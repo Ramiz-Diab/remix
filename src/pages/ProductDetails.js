@@ -2,8 +2,9 @@ import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CatalogNotice from '../components/Notice/CatalogNotice';
 import Icon from '../components/Icon/Icon';
-import { AddToCartButton, PlayButton } from '../components/Track/Track';
-import Wave from '../components/Wave/Wave';
+import Cover from '../components/Pattern/Pattern';
+import { AddToCartButton, PlayButton, useTrackState } from '../components/Track/Track';
+import HexField from '../components/HexField/HexField';
 import { CartContext } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useRemixes } from '../contexts/RemixesContext';
@@ -36,6 +37,7 @@ function ProductDetails() {
   const { remixes, status } = useRemixes();
   const { cartItems, addToCart } = useContext(CartContext);
   const track = remixes.find((item) => item.id === id);
+  const { isActive } = useTrackState(track);
   const duration = useDuration(track?.link);
 
   const buyNow = () => {
@@ -54,7 +56,7 @@ function ProductDetails() {
 
       {track ? (
         <div className="product">
-          <Wave track={track} bars={80} seekable className="product-wave" />
+          <Cover track={track} active={isActive} className="cover--arch" />
 
           <div className="product-info">
             <h1><bdi>{track.title}</bdi></h1>
@@ -81,6 +83,7 @@ function ProductDetails() {
               <AddToCartButton track={track} className="" />
               <button type="button" className="btn" onClick={buyNow}>{t.product.buyNow}</button>
             </div>
+            <HexField track={track} radius={11} rows={9} seekable className="product-wave" />
           </div>
         </div>
       ) : status === 'loading' ? (

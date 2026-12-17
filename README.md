@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# Arabic Remix
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A demo store for Arabic remixes, in English and Arabic. Visitors can play a preview, fill a cart and place a demo order.
 
-## Available Scripts
+**Live:** https://remix-five-tau.vercel.app
 
-In the project directory, you can run:
+![Arabic Remix](public/share.png)
 
-### `npm start`
+## Highlights
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Covers drawn in code.** Every remix has its own eight-pointed star pattern, made as SVG with no image files.
+- **A hex field that follows the music.** Each clip's sound levels are measured ahead of time, so the hexagons light up with its real bass and treble. Pressing the strip jumps to that moment.
+- **One shared player.** It keeps playing between pages, and only one preview plays at a time.
+- **Two languages.** English and Arabic, with the layout mirrored for right-to-left reading.
+- **Orders that fail safely.** The thank-you page appears only once the database confirms the order. A slow connection or a refusal is explained, and the cart is kept.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Built with
 
-### `npm test`
+React 19, React Router 7, Firebase Firestore, and plain CSS. Hosted on Vercel.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run it
 
-### `npm run build`
+```bash
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The Firebase web settings are in `.env`. They identify the project and are not secrets; `firestore.rules` decides what visitors may do.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+To try orders without touching the real database, start the Firestore emulator (needs the Firebase CLI and Java 21 or newer):
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+firebase emulators:start --only firestore --project demo-remix
+```
 
-### `npm run eject`
+Then start the site with `REACT_APP_FIREBASE_PROJECT_ID=demo-remix` and `REACT_APP_FIRESTORE_EMULATOR_PORT=8085`. The emulator starts with no remixes.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Where things are
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Path | What it holds |
+|:--|:--|
+| `src/components/Pattern` | The star pattern, covers and logo |
+| `src/components/HexField` | The hex field that lights up with the music |
+| `scripts/make_preview.py` | Cuts a preview and measures its sound levels |
+| `src/contexts` | Catalogue, cart, language and player |
+| `src/lib/orders.js` | Building and saving a demo order |
+| `src/lib/strings.js` | All text, in both languages |
+| `firestore.rules` | What visitors may read and write |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Add a remix
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. In Firestore, add a document to `remix` with a `name` written as `Artist - Title`, and optionally `price` and `description`.
+2. Run `python scripts/make_preview.py <document id> <song file>`. It needs ffmpeg and numpy, and writes the 30-second clip with its sound levels to `public/previews`.
 
-## Learn More
+## What is not real
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This is a portfolio project. Prices and contact details are examples, no payment is taken, and the name, email and phone typed at checkout are never saved or sent. The original songs belong to their owners.

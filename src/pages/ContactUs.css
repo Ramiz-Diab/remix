@@ -5,14 +5,15 @@
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 
-.contact h2 { font-size: 1.6rem; }
-.contact form { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.contact h2 { font-size: 1.35rem; }
+.contact form { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--radius); background: var(--surface); }
 .contact form .btn { justify-self: start; min-width: 12rem; }
 .contact-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; align-items: start; }
 [dir='rtl'] input[dir='ltr'] { text-align: right; }
-.contact-opened { padding: 1rem 1.25rem; border-radius: var(--radius); background: #33284f; }
+.contact-opened { padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--raised); }
 
-.contact-info { padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.contact-info { padding: 1.75rem; border-radius: var(--radius); background: var(--surface); }
+.contact-info p { color: var(--text-soft); }
 .contact-info dl { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
 .contact-info dt { color: var(--text-soft); }
 .contact-info dd { font-size: 1.15rem; font-weight: 600; }
