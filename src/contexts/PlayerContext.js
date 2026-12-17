@@ -21,8 +21,6 @@ export function PlayerProvider({ children }) {
   const [isBuffering, setIsBuffering] = useState(false);
   const [failed, setFailed] = useState(false);
   const [volume, setVolume] = useState(1);
-  // The home deck is a full player itself, so the bottom bar hides while it is visible.
-  const [deckInView, setDeckInView] = useState(false);
 
   useEffect(() => {
     const handlers = {
@@ -91,8 +89,8 @@ export function PlayerProvider({ children }) {
   }, [audio]);
 
   const value = useMemo(
-    () => ({ audio, current, isPlaying, isBuffering, failed, volume, setVolume, toggle, close, deckInView, setDeckInView }),
-    [audio, current, isPlaying, isBuffering, failed, volume, toggle, close, deckInView]
+    () => ({ audio, current, isPlaying, isBuffering, failed, volume, setVolume, toggle, close }),
+    [audio, current, isPlaying, isBuffering, failed, volume, toggle, close]
   );
 
   return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;

@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import CatalogNotice from '../components/Notice/CatalogNotice';
-import Cover from '../components/Cover/Cover';
-import Deck from '../components/Deck/Deck';
-import Icon from '../components/Icon/Icon';
-import { AddToCartButton, PlayButton } from '../components/Track/Track';
+import { AddToCartButton, PlayButton, useTrackState } from '../components/Track/Track';
+import Wave from '../components/Wave/Wave';
 import { useLanguage } from '../contexts/LanguageContext';
+import { usePlayer } from '../contexts/PlayerContext';
 import { useRemixes } from '../contexts/RemixesContext';
 import { formatPrice } from '../lib/tracks';
 import './Home.css';
@@ -13,75 +12,66 @@ const LATEST_COUNT = 4;
 
 function RemixCard({ track }) {
   const { language } = useLanguage();
+  const { isCurrent } = useTrackState(track);
   return (
-    <li className="remix-card">
+    <li className={`remix-card ${isCurrent ? 'is-current' : ''}`}>
+      <Wave track={track} bars={28} />
       <Link to={`/product/${track.id}`} className="remix-card-link">
-        <Cover track={track} />
         <h3><bdi>{track.title}</bdi></h3>
         <p><bdi>{track.artist}</bdi></p>
       </Link>
-      <PlayButton track={track} className="remix-card-play" size={24} />
-      <div className="remix-card-buy">
-        <span className="num">{formatPrice(track.price, language)}</span>
-        <AddToCartButton track={track} />
-      </div>
+      <span className="remix-card-price num">{formatPrice(track.price, language)}</span>
+      <PlayButton track={track} showLabel />
+      <AddToCartButton track={track} className="btn-small btn-wide" />
     </li>
   );
 }
 
 function Home() {
   const { t } = useLanguage();
+  const { current } = usePlayer();
   const { remixes, status } = useRemixes();
   const loading = status === 'loading';
 
   return (
-    <>
-      <section className="wrap home-hero">
+    <div className="wrap home">
+      <section className="home-hero">
         <div className="home-hero-copy">
+          <p className="home-badge">{t.home.badge}</p>
           <h1>{t.home.title}</h1>
-          <div>
-            <p>{t.home.subtitle}</p>
-            <div className="home-hero-actions">
-              <Link to="/shop" className="btn btn-primary">{t.home.browse}</Link>
-              <Link to="/about" className="btn">{t.home.learn}</Link>
-            </div>
+          <p className="home-subtitle">{t.home.subtitle}</p>
+          <div className="home-hero-actions">
+            <Link to="/shop" className="btn btn-primary">{t.home.browse}</Link>
+            <Link to="/about" className="btn">{t.home.learn}</Link>
           </div>
         </div>
-        <Deck />
+        <Wave track={current} bars={96} seekable className="home-hero-wave" />
       </section>
 
-      <section className="wrap">
-        <ul className="home-facts">
-          <li>
-            <h2>{t.home.catalog}</h2>
-            <p>{loading ? t.home.updating : t.home.tracks(remixes.length)}</p>
-          </li>
-          <li>
-            <h2>{t.home.instant}</h2>
-            <p>{t.home.instantDesc}</p>
-          </li>
-          <li>
-            <h2>{t.home.quality}</h2>
-            <p>{t.home.qualityDesc}</p>
-          </li>
-        </ul>
-      </section>
+      <ul className="home-stats">
+        <li>
+          <h2>{t.home.catalog}</h2>
+          <p>{loading ? t.home.updating : t.home.tracks(remixes.length)}</p>
+        </li>
+        <li>
+          <h2>{t.home.instant}</h2>
+          <p>{t.home.instantDesc}</p>
+        </li>
+        <li>
+          <h2>{t.home.quality}</h2>
+          <p>{t.home.qualityDesc}</p>
+        </li>
+      </ul>
 
-      <section className="wrap home-latest">
+      <section>
         <div className="home-latest-head">
           <h2>{t.home.latest}</h2>
-          <Link to="/shop" className="text-link">
-            {t.home.viewAll}
-            <Icon name="arrow" className="icon--flip" />
-          </Link>
+          <Link to="/shop" className="text-link">{t.home.viewAll}</Link>
         </div>
         {loading ? (
           <ul className="remix-grid" aria-label={t.catalog.loading} aria-busy="true">
             {Array.from({ length: LATEST_COUNT }, (_, i) => (
-              <li key={i} className="remix-card">
-                <div className="skeleton" style={{ aspectRatio: 1 }} />
-                <div className="skeleton" style={{ height: 22, width: '70%', marginTop: 16 }} />
-              </li>
+              <li key={i} className="skeleton" style={{ height: 320 }} />
             ))}
           </ul>
         ) : remixes.length === 0 ? (
@@ -94,7 +84,7 @@ function Home() {
           </ul>
         )}
       </section>
-    </>
+    </div>
   );
 }
 

@@ -11,7 +11,7 @@ export default function CatalogNotice() {
       <div className="notice" role="alert">
         <h2>{t.catalog.error}</h2>
         <p>{t.catalog.errorHint}</p>
-        <button type="button" className="btn" onClick={retry}>{t.catalog.retry}</button>
+        <button type="button" className="btn btn-primary" onClick={retry}>{t.catalog.retry}</button>
       </div>
     );
   }

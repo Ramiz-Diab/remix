@@ -1,5 +1,5 @@
-.checkout h2 { font-size: 1.4rem; }
-.checkout-fields { display: grid; gap: 1.5rem; }
+.checkout h2 { font-size: 1.6rem; }
+.checkout-fields { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .checkout-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; align-items: start; }
 
 /* Latin input in an Arabic form still lines up with its label. */
@@ -16,19 +16,19 @@
   min-height: 60px;
   padding: 0.6rem 1.1rem;
   border: 1.5px solid var(--field-line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   font-weight: 500;
   cursor: pointer;
 }
 
 .methods label:hover { border-color: var(--ink); }
-.methods label:has(:checked) { border-color: var(--ink); background: var(--yellow-soft); box-shadow: inset 0 0 0 1px var(--ink); }
-.methods label:has(:focus-visible) { outline: 3px solid #3550c4; outline-offset: 3px; }
-.methods input { width: 20px; min-height: 0; height: 20px; margin: 0; padding: 0; flex: none; accent-color: var(--ink); }
+.methods label:has(:checked) { border-color: var(--yellow); background: #2b2a33; box-shadow: inset 0 0 0 1px var(--yellow); }
+.methods label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.methods input { width: 20px; min-height: 0; height: 20px; margin: 0; padding: 0; flex: none; accent-color: var(--yellow); }
 .methods input:focus-visible { outline: none; }
 
 .summary h2 { margin-bottom: 1rem; }
-.summary-items, .summary-sums { display: grid; gap: 0.55rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #d7d7dd; }
+.summary-items, .summary-sums { display: grid; gap: 0.55rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .summary-items li, .summary-sums li { display: flex; justify-content: space-between; gap: 1rem; }
 .summary-sums li { color: var(--text-soft); }
 .checkout .summary .btn { margin-top: 1.25rem; }

@@ -73,11 +73,3 @@ export function AddToCartButton({ track, className = 'btn-small', compact = fals
     </>
   );
 }
-
-export function Levels({ active, bars = 4 }) {
-  return (
-    <span className={`levels ${active ? 'is-active' : ''}`} aria-hidden="true">
-      {Array.from({ length: bars }, (_, i) => <i key={i} />)}
-    </span>
-  );
-}

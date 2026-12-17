@@ -1,10 +1,9 @@
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CatalogNotice from '../components/Notice/CatalogNotice';
-import Cover from '../components/Cover/Cover';
 import Icon from '../components/Icon/Icon';
-import Vinyl from '../components/Vinyl/Vinyl';
-import { AddToCartButton, PlayButton, useTrackState } from '../components/Track/Track';
+import { AddToCartButton, PlayButton } from '../components/Track/Track';
+import Wave from '../components/Wave/Wave';
 import { CartContext } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useRemixes } from '../contexts/RemixesContext';
@@ -37,7 +36,6 @@ function ProductDetails() {
   const { remixes, status } = useRemixes();
   const { cartItems, addToCart } = useContext(CartContext);
   const track = remixes.find((item) => item.id === id);
-  const { isActive } = useTrackState(track);
   const duration = useDuration(track?.link);
 
   const buyNow = () => {
@@ -56,10 +54,7 @@ function ProductDetails() {
 
       {track ? (
         <div className="product">
-          <div className={`product-art ${isActive ? 'is-out' : ''}`}>
-            <Vinyl track={track} spinning={isActive} />
-            <Cover track={track} />
-          </div>
+          <Wave track={track} bars={80} seekable className="product-wave" />
 
           <div className="product-info">
             <h1><bdi>{track.title}</bdi></h1>
@@ -81,17 +76,16 @@ function ProductDetails() {
               )}
             </dl>
 
-            <PlayButton track={track} showLabel />
             <div className="product-actions">
+              <PlayButton track={track} showLabel />
               <AddToCartButton track={track} className="" />
               <button type="button" className="btn" onClick={buyNow}>{t.product.buyNow}</button>
             </div>
           </div>
         </div>
       ) : status === 'loading' ? (
-        <div className="product" aria-label={t.catalog.loading} aria-busy="true">
-          <div className="skeleton product-art-skeleton" />
-          <div className="skeleton" style={{ height: 220 }} />
+        <div aria-label={t.catalog.loading} aria-busy="true">
+          <div className="skeleton" style={{ height: 420 }} />
         </div>
       ) : status === 'error' ? (
         <CatalogNotice />

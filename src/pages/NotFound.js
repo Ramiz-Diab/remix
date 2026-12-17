@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="notice">
         <h1>{t.notFound.title}</h1>
         <p>{t.notFound.hint}</p>
-        <Link to="/" className="btn">{t.notFound.home}</Link>
+        <Link to="/" className="btn btn-primary">{t.notFound.home}</Link>
       </div>
     </div>
   );

@@ -32,7 +32,6 @@ function Navigation() {
     <header className="site-header">
       <div className="wrap site-header-row">
         <Link to="/" className="brand" dir="ltr">
-          <span className="brand-mark" aria-hidden="true" />
           {t.brand}
         </Link>
 

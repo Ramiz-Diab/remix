@@ -4,12 +4,12 @@
   gap: 0.75rem;
   min-width: 0;
   font-size: 0.95rem;
-  color: #d9d9de;
+  color: var(--text-soft);
 }
 
 input[type='range'] {
   --played: 0%;
-  --rail: #55555d;
+  --rail: #454e74;
   --fill: var(--yellow);
   appearance: none;
   width: 100%;

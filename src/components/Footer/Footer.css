@@ -1,6 +1,6 @@
 .site-footer {
-  background: var(--ink);
-  color: #fff;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .site-footer .wrap {
@@ -23,7 +23,6 @@
 }
 
 .site-footer a:hover { color: var(--yellow); }
-.site-footer p { color: #c4c4cb; }
-.site-footer :focus-visible { outline-color: var(--yellow); }
+.site-footer p { color: var(--text-soft); }
 
 .has-player .site-footer { padding-bottom: 104px; }

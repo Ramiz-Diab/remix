@@ -9,7 +9,7 @@ const en = {
   player: {
     label: 'Preview player', play: 'Play Preview', pause: 'Pause Preview', seek: 'Position in track',
     close: 'Close player', failed: 'This preview could not be played. Try again.', loading: 'Loading…',
-    volume: 'Volume', previous: 'Previous remix', next: 'Next remix', noPreview: 'No preview',
+    volume: 'Volume', noPreview: 'No preview',
   },
   catalog: {
     loading: 'Loading remixes...',
@@ -22,12 +22,10 @@ const en = {
   added: 'Added',
   inCart: (n) => `${n} in cart`,
   home: {
+    badge: 'Arabic Remix Store',
     title: 'Discover Fresh Arabic Beats and Exclusive Remixes',
     subtitle: 'Stream previews instantly, find your next favorite track, and download premium Arabic remix collections made for DJs, creators, and music lovers.',
     browse: 'Browse Remixes', learn: 'Learn More',
-    deck: 'DJ deck: press a pad to play a remix',
-    deckHint: 'Press a pad to play a remix',
-    nowPlaying: 'Now playing', ready: 'Ready', paused: 'Paused', upNext: 'Up next',
     latest: 'Latest Remixes', viewAll: 'View all',
     catalog: 'Live Catalog', updating: 'Updating...', tracks: (n) => `${n} tracks available`,
     instant: 'Instant Preview', instantDesc: 'Listen before you buy with one-click playback.',
@@ -35,6 +33,7 @@ const en = {
   },
   shop: {
     title: 'Shop', subtitle: 'Browse all available remixes and preview before purchase.',
+    headers: ['#', 'Name', 'Description', 'Price', 'Preview', 'Action'],
   },
   product: {
     back: 'Back to Shop', by: 'By', duration: 'Duration', price: 'Price', buyNow: 'Buy Now',
@@ -93,7 +92,7 @@ const ar = {
   player: {
     label: 'مشغّل المعاينة', play: 'تشغيل المعاينة', pause: 'إيقاف المعاينة', seek: 'الموضع في المقطع',
     close: 'إغلاق المشغّل', failed: 'تعذّر تشغيل هذه المعاينة. يمكن المحاولة مرة أخرى.', loading: 'جاري التحميل…',
-    volume: 'مستوى الصوت', previous: 'الريمكس السابق', next: 'الريمكس التالي', noPreview: 'لا توجد معاينة',
+    volume: 'مستوى الصوت', noPreview: 'لا توجد معاينة',
   },
   catalog: {
     loading: 'جاري تحميل الريمكسات...',
@@ -106,12 +105,10 @@ const ar = {
   added: 'تمت الإضافة',
   inCart: (n) => `${n} في السلة`,
   home: {
+    badge: 'متجر الريمكس العربي',
     title: 'اكتشف أحدث الإيقاعات والريمكسات العربية الحصرية',
     subtitle: 'استمع إلى المعاينات فورًا، واختر مقطعك المفضل، ثم حمّل ريمكسات عربية بجودة عالية للمحتوى والحفلات.',
     browse: 'تصفح الريمكسات', learn: 'اعرف أكثر',
-    deck: 'جهاز دي جي: اضغط على أي زر لتشغيل ريمكس',
-    deckHint: 'اضغط على أي زر لتشغيل ريمكس',
-    nowPlaying: 'يعمل الآن', ready: 'جاهز', paused: 'متوقف مؤقتًا', upNext: 'التالي',
     latest: 'أحدث الريمكسات', viewAll: 'عرض الكل',
     catalog: 'المكتبة المباشرة', updating: 'جاري التحديث...', tracks: (n) => (n >= 3 && n <= 10 ? `${n} مقاطع متاحة` : `${n} مقطع متاح`),
     instant: 'معاينة فورية', instantDesc: 'استمع قبل الشراء بزر واحد فقط.',
@@ -119,6 +116,7 @@ const ar = {
   },
   shop: {
     title: 'المتجر', subtitle: 'تصفح جميع الريمكسات المتاحة واستمع للمعاينة قبل الشراء.',
+    headers: ['#', 'الاسم', 'الوصف', 'السعر', 'المعاينة', 'الإجراء'],
   },
   product: {
     back: 'العودة إلى المتجر', by: 'الفنان', duration: 'المدة', price: 'السعر', buyNow: 'اشترِ الآن',

@@ -31,7 +31,7 @@ function Checkout() {
         <div className="notice">
           <h2>{t.cart.empty}</h2>
           <p>{t.cart.emptyHint}</p>
-          <Link to="/shop" className="btn">{t.cart.browse}</Link>
+          <Link to="/shop" className="btn btn-primary">{t.cart.browse}</Link>
         </div>
       </div>
     );

@@ -1,16 +1,13 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import Cover from '../components/Cover/Cover';
 import Icon from '../components/Icon/Icon';
 import { CartContext } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useRemixes } from '../contexts/RemixesContext';
 import { formatPrice, splitName } from '../lib/tracks';
 import './Cart.css';
 
 function Cart() {
   const { language, t } = useLanguage();
-  const { remixes } = useRemixes();
   const { cartItems, removeFromCart } = useContext(CartContext);
   const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -22,17 +19,15 @@ function Cart() {
         <div className="notice">
           <h2>{t.cart.empty}</h2>
           <p>{t.cart.emptyHint}</p>
-          <Link to="/shop" className="btn">{t.cart.browse}</Link>
+          <Link to="/shop" className="btn btn-primary">{t.cart.browse}</Link>
         </div>
       ) : (
         <div className="cart">
           <ul className="cart-list">
             {cartItems.map((item) => {
               const { title, artist } = splitName(item.name);
-              const index = remixes.find((track) => track.id === item.id)?.index;
               return (
                 <li key={item.id}>
-                  <Cover track={{ title, artist, index }} mini />
                   <div className="cart-item">
                     <Link to={`/product/${item.id}`}><bdi>{title}</bdi></Link>
                     {artist && <p><bdi>{artist}</bdi></p>}

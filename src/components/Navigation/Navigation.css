@@ -19,19 +19,11 @@
   gap: 0.6rem;
   min-height: 44px;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  color: var(--yellow);
   text-decoration: none;
   white-space: nowrap;
-}
-
-/* A record with a yellow label */
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 2.5px, var(--yellow) 3px 8px, var(--ink) 8.5px);
 }
 
 #site-nav ul { display: flex; gap: 0.25rem; }
@@ -41,13 +33,13 @@
   align-items: center;
   min-height: 44px;
   padding: 0 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-weight: 500;
   text-decoration: none;
 }
 
 #site-nav a:hover { background: var(--surface); }
-#site-nav a.active { background: var(--yellow); }
+#site-nav a.active { color: var(--yellow); box-shadow: inset 0 -2px 0 var(--yellow); border-radius: 0; }
 
 .site-header-actions {
   display: flex;
@@ -60,8 +52,8 @@
   min-width: 1.6rem;
   padding: 0 0.4rem;
   border-radius: 999px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--on-yellow);
+  color: var(--yellow);
   line-height: 1.6rem;
   text-align: center;
 }
@@ -72,6 +64,8 @@
   :root { --header-height: 64px; }
 
   .menu-toggle { display: inline-flex; }
+  #site-nav a.active { box-shadow: inset 3px 0 0 var(--yellow); }
+  [dir='rtl'] #site-nav a.active { box-shadow: inset -3px 0 0 var(--yellow); }
 
   #site-nav {
     display: none;
@@ -81,7 +75,7 @@
     padding: 0.75rem var(--gutter) 1.25rem;
     background: var(--page);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 30px -18px rgba(20, 20, 22, 0.22);
+    box-shadow: 0 24px 30px -18px rgba(0, 0, 0, 0.7);
   }
 
   #site-nav.is-open { display: block; }
@@ -91,8 +85,7 @@
 
 @media (max-width: 560px) {
   .site-header-row { gap: 0.5rem; }
-  .brand { font-size: 1.02rem; gap: 0.45rem; }
-  .brand-mark { width: 28px; height: 28px; }
+  .brand { font-size: 1.4rem; }
   .cart-word { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .cart-link { width: 44px; padding: 0; }
 
@@ -103,7 +96,7 @@
     inset-inline-end: -5px;
     min-width: 1.4rem;
     padding: 0 0.3rem;
-    border: 2px solid var(--page);
+    border: 2px solid var(--yellow);
     font-size: 0.85rem;
     line-height: 1.15rem;
   }
@@ -113,6 +106,6 @@
 @media (max-width: 359px) {
   .site-header-row { padding-inline: 0.75rem; gap: 0.25rem; }
   .site-header-actions { gap: 0.3rem; }
-  .brand { font-size: 0.95rem; }
+  .brand { font-size: 1.3rem; }
   .lang-toggle { padding-inline: 0.35rem; }
 }
