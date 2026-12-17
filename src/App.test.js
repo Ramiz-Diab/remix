@@ -1,3 +1,7 @@
+// The order functions are tested without a database.
+jest.mock("./lib/firebase", () => ({ db: {} }));
+
+import { buildOrder } from './lib/orders';
 import { formatPrice, formatTime, splitName, toTrack } from './lib/tracks';
 
 test('splits "Artist - Title" names and keeps title-only names whole', () => {
@@ -16,4 +20,14 @@ test('formats prices and times', () => {
   expect(formatPrice(4.5, 'ar')).toBe('4.50 $');
   expect(formatTime(185.4)).toBe('3:05');
   expect(formatTime(NaN)).toBe('0:00');
+});
+
+test('builds an order from the form and the cart', () => {
+  const form = { name: ' Test Buyer ', email: 'buyer@example.com ', phone: '0500000000', method: 'bank-transfer' };
+  const cart = [{ id: 'a', name: 'A - B', price: 4, quantity: 2, link: 'x' }, { id: 'b', name: 'C', price: 0, quantity: 1 }];
+  expect(buildOrder(form, cart, 5, 'ar')).toEqual({
+    name: 'Test Buyer', email: 'buyer@example.com', phone: '0500000000', method: 'bank-transfer', language: 'ar',
+    items: [{ id: 'a', name: 'A - B', price: 4, quantity: 2 }, { id: 'b', name: 'C', price: 0, quantity: 1 }],
+    subtotal: 8, fee: 5, total: 13, status: 'new',
+  });
 });

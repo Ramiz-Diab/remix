@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon/Icon';
 import { useLanguage } from '../contexts/LanguageContext';
 import './OrderSuccess.css';
 
 function OrderSuccess() {
   const { t } = useLanguage();
-  const [orderNumber] = useState(() => Math.floor(Math.random() * 100000));
+  const orderNumber = useLocation().state?.orderNumber;
+
+  // Without a saved order there is nothing to confirm.
+  if (!orderNumber) return <Navigate to="/shop" replace />;
 
   return (
     <div className="wrap page">

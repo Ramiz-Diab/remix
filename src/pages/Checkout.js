@@ -1,14 +1,16 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Field from '../components/Field/Field';
 import { CartContext } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { buildOrder, saveOrder } from '../lib/orders';
 import { formatPrice, splitName } from '../lib/tracks';
 import { useForm } from '../lib/useForm';
 import './Cart.css';
 import './Checkout.css';
 
 const FEE = 5;
+const SLOW_SAVE_MS = 10000;
 const METHOD_VALUES = ['credit-card', 'bank-transfer', 'digital-wallet'];
 
 function Checkout() {
@@ -18,10 +20,25 @@ function Checkout() {
   const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  // There is no payment or order backend yet: confirming only moves to the thank-you page.
-  const { errors, formProps } = useForm(() => {
-    navigate('/order-success');
-    clearCart();
+  const [saving, setSaving] = useState('idle'); // idle | saving | slow | failed
+  const busy = saving === 'saving' || saving === 'slow';
+
+  // The order is saved, but no payment is taken yet.
+  const { errors, formProps } = useForm(async (values) => {
+    if (busy) return;
+    setSaving('saving');
+    // Offline, Firestore keeps trying on its own. Sending again here could place the order twice.
+    const timer = setTimeout(() => setSaving('slow'), SLOW_SAVE_MS);
+    try {
+      const orderNumber = await saveOrder(buildOrder(values, cartItems, FEE, language));
+      navigate('/order-success', { state: { orderNumber } });
+      clearCart();
+    } catch (error) {
+      console.error('Could not save the order:', error.code);
+      setSaving('failed');
+    } finally {
+      clearTimeout(timer);
+    }
   });
 
   if (cartItems.length === 0) {
@@ -44,12 +61,12 @@ function Checkout() {
       <form className="cart checkout" {...formProps}>
         <div className="checkout-fields">
           <h2>{t.checkout.info}</h2>
-          <Field label={t.checkout.name} name="name" autoComplete="name"
+          <Field label={t.checkout.name} name="name" autoComplete="name" maxLength={100}
             placeholder={t.checkout.namePh} error={errors.name} />
           <div className="checkout-pair">
-            <Field label={t.checkout.email} name="email" type="email" autoComplete="email" dir="ltr"
+            <Field label={t.checkout.email} name="email" type="email" autoComplete="email" dir="ltr" maxLength={200}
               placeholder="your@email.com" error={errors.email} />
-            <Field label={t.checkout.phone} name="phone" type="tel" autoComplete="tel" dir="ltr"
+            <Field label={t.checkout.phone} name="phone" type="tel" autoComplete="tel" dir="ltr" maxLength={20}
               placeholder="+966 50 XXXX XXXX" error={errors.phone} />
           </div>
 
@@ -91,7 +108,13 @@ function Checkout() {
             <span>{t.checkout.total}</span>
             <strong className="num">{formatPrice(subtotal + FEE, language)}</strong>
           </p>
-          <button type="submit" className="btn btn-primary btn-wide">{t.checkout.confirm}</button>
+          <button type="submit" className="btn btn-primary btn-wide" aria-disabled={busy}>
+            {busy ? t.checkout.saving : t.checkout.confirm}
+          </button>
+          <div role="status">
+            {saving === 'slow' && <p className="checkout-note">{t.checkout.slow}</p>}
+            {saving === 'failed' && <p className="checkout-note field-error">{t.checkout.failed}</p>}
+          </div>
         </aside>
       </form>
     </div>

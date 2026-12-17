@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
@@ -13,3 +13,7 @@ const firebaseConfig = {
 };
 
 export const db = getFirestore(initializeApp(firebaseConfig));
+
+// Set this to test orders against a local database instead of the real one.
+const emulatorPort = process.env.REACT_APP_FIRESTORE_EMULATOR_PORT;
+if (emulatorPort) connectFirestoreEmulator(db, 'localhost', Number(emulatorPort));

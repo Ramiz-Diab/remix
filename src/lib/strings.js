@@ -49,7 +49,9 @@ const en = {
     email: 'Email Address', phone: 'Phone Number', payment: 'Payment Method',
     methods: ['Credit Card', 'Bank Transfer', 'Digital Wallet'],
     summary: 'Order Summary', remixes: (n) => `Remixes (${n})`, fees: 'Fees', total: 'Total',
-    confirm: 'Confirm Order',
+    confirm: 'Confirm Order', saving: 'Saving your order…',
+    slow: 'The connection is slow and your order is not confirmed yet. Keep this page open, we are still trying.',
+    failed: 'Your order was not saved. Your cart is still here, please try again.',
   },
   success: {
     title: 'Thank You!', message: 'Your order has been received successfully!',
@@ -132,7 +134,9 @@ const ar = {
     email: 'البريد الإلكتروني', phone: 'رقم الهاتف', payment: 'طريقة الدفع',
     methods: ['بطاقة ائتمان', 'تحويل بنكي', 'محفظة رقمية'],
     summary: 'ملخص الطلب', remixes: (n) => `الريمكسات (${n})`, fees: 'الرسوم', total: 'المجموع',
-    confirm: 'تأكيد الطلب',
+    confirm: 'تأكيد الطلب', saving: 'جارٍ حفظ الطلب…',
+    slow: 'الاتصال بطيء ولم يتأكد الطلب بعد. يرجى إبقاء الصفحة مفتوحة، المحاولة مستمرة.',
+    failed: 'لم يتم حفظ الطلب. السلة ما زالت كما هي، يرجى المحاولة مرة أخرى.',
   },
   success: {
     title: 'شكرًا لك!', message: 'تم استلام طلبك بنجاح!',

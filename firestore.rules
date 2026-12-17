@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The catalog is public. It is edited from the Firebase console, which these rules do not limit.
+    match /remix/{track} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Orders hold customers' names, emails and phones: a visitor can place one, and nobody can
+    // read, change or delete one from the website. They are read in the Firebase console.
+    match /orders/{order} {
+      allow create: if order.matches('[2-9A-HJ-NP-Z]{8}') && isOrder(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    function isText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function isOrder(data) {
+      return data.keys().hasOnly(['name', 'email', 'phone', 'method', 'language', 'items', 'subtotal', 'fee', 'total', 'status', 'createdAt'])
+        && data.keys().hasAll(['name', 'email', 'phone', 'method', 'language', 'items', 'subtotal', 'fee', 'total', 'status', 'createdAt'])
+        && isText(data.name, 100)
+        && isText(data.email, 200) && data.email.matches('[^\\s@]+@[^\\s@]+[.][^\\s@]+')
+        && isText(data.phone, 20)
+        && data.method in ['credit-card', 'bank-transfer', 'digital-wallet']
+        && data.language in ['en', 'ar']
+        && data.items is list && data.items.size() > 0 && data.items.size() <= 100
+        && data.subtotal is number && data.subtotal >= 0
+        && data.fee is number && data.fee >= 0
+        && data.total == data.subtotal + data.fee
+        && data.status == 'new'
+        && data.createdAt == request.time;
+    }
+  }
+}

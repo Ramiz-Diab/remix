@@ -32,6 +32,8 @@
 .summary-items li, .summary-sums li { display: flex; justify-content: space-between; gap: 1rem; }
 .summary-sums li { color: var(--text-soft); }
 .checkout .summary .btn { margin-top: 1.25rem; }
+.checkout .btn[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+.checkout-note { margin-top: 0.9rem; }
 
 @media (max-width: 640px) {
   .checkout-pair, .methods > div { grid-template-columns: 1fr; }
