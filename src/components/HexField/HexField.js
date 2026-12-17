@@ -31,14 +31,15 @@ function useLevels(track) {
     fetch(`/previews/${id}.json`, { signal: request.signal })
       .then((response) => response.json())
       .then(setLevels)
-      .catch(() => {}); // without them the field keeps its resting shape
+      .catch(() => {}); // without them the field keeps its resting wave
     return () => request.abort();
   }, [id]);
   return levels;
 }
 
-// The shape shown when nothing is playing.
-const restLevel = (x) => 0.4 + 0.17 * Math.sin(x * 9 + 0.4) + 0.13 * Math.sin(x * 21 + 2);
+// The slow wave shown when nothing is playing.
+const restLevel = (x, seconds) =>
+  0.4 + 0.17 * Math.sin(x * 9 + 0.4 - seconds * 0.9) + 0.13 * Math.sin(x * 21 + 2 + seconds * 0.6);
 
 // How loud the sound is at `x` (0 bass to 1 treble) at `time` seconds.
 function levelAt({ fps, frames }, time, x) {
@@ -51,8 +52,10 @@ function levelAt({ fps, frames }, time, x) {
 }
 
 // A field of small hexagons. In the strip along its lower edge they grow with the sound, from
-// the bass on the left to the treble on the right, in the colours of the remix. With `seekable`, pressing the strip jumps
-// to that moment. `children` sit on top of the field.
+// the bass on the left to the treble on the right, in the colours of the remix. With `seekable`,
+// pressing the strip jumps to that moment. `children` sit on top of the field.
+// For visitors who ask for less motion, the resting wave stands still and the sound moves the
+// hexagons more softly: that motion only starts when they press play.
 export default function HexField({ track, radius = 13, rows = 9, seekable = false, className = '', children }) {
   const { t } = useLanguage();
   const { audio, current, isPlaying } = usePlayer();
@@ -73,6 +76,8 @@ export default function HexField({ track, radius = 13, rows = 9, seekable = fals
     const [from, to] = lights.map(channels);
     const middle = (rows - 1) / 2;
     const columnWidth = radius * SQRT3;
+    const moves = playing || !calm;
+    const [rise, fall] = calm ? [0.25, 0.08] : [0.55, 0.12];
     let frame = 0;
 
     const draw = () => {
@@ -86,7 +91,7 @@ export default function HexField({ track, radius = 13, rows = 9, seekable = fals
       context.clearRect(0, 0, canvas.width, canvas.height);
 
       const time = audio.currentTime;
-      const live = isCurrent && levels && !calm && (playing || time > 0);
+      const seconds = moves ? performance.now() / 1000 : 0;
       const lines = Math.ceil(height / (radius * 1.5)) + 1;
       const columns = Math.ceil(width / columnWidth) + 1;
 
@@ -97,13 +102,13 @@ export default function HexField({ track, radius = 13, rows = 9, seekable = fals
           const across = Math.min(1, x / width);
           let light = 0;
           if (row < rows) {
-            const level = live ? levelAt(levels, time, across) ** 1.4 : restLevel(across);
+            const level = playing && levels ? levelAt(levels, time, across) ** 1.4 : restLevel(across, seconds);
             const reach = level * 1.3 - Math.abs(row - middle) / (middle + 1);
             const target = Math.min(1, Math.max(0, reach * 1.8));
             const key = row * 1000 + column;
             const before = glow.current.get(key) ?? target;
             // Grow at once, shrink slowly.
-            light = playing && !calm ? before + (target - before) * (target > before ? 0.55 : 0.12) : target;
+            light = moves ? before + (target - before) * (target > before ? rise : fall) : target;
             glow.current.set(key, light);
           }
 
@@ -120,19 +125,21 @@ export default function HexField({ track, radius = 13, rows = 9, seekable = fals
       frame = requestAnimationFrame(loop);
     };
 
-    if (playing && !calm) loop();
-    else draw();
-
-    const observer = new ResizeObserver(draw);
-    observer.observe(canvas);
-    const events = ['seeked', 'timeupdate'];
-    events.forEach((name) => audio.addEventListener(name, draw));
+    draw();
+    const resize = new ResizeObserver(draw);
+    resize.observe(canvas);
+    // Only animate while the field is on screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (moves && entry.isIntersecting) loop();
+    });
+    visibility.observe(canvas);
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      events.forEach((name) => audio.removeEventListener(name, draw));
+      resize.disconnect();
+      visibility.disconnect();
     };
-  }, [audio, lights, isCurrent, levels, playing, radius, rows]);
+  }, [audio, lights, levels, playing, radius, rows]);
 
   return (
     <div

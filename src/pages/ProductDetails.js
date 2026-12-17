@@ -78,12 +78,13 @@ function ProductDetails() {
               )}
             </dl>
 
+            <HexField track={track} radius={11} rows={9} seekable className="product-wave" />
+
             <div className="product-actions">
               <PlayButton track={track} showLabel />
               <AddToCartButton track={track} className="" />
               <button type="button" className="btn" onClick={buyNow}>{t.product.buyNow}</button>
             </div>
-            <HexField track={track} radius={11} rows={9} seekable className="product-wave" />
           </div>
         </div>
       ) : status === 'loading' ? (
